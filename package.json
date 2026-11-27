@@ -1,0 +1,33 @@
+{
+  "name": "@textilecalc/engine",
+  "version": "1.0.0",
+  "description": "Verified industrial textile engineering and weaving calculation algorithms (GSM, Peirce Cover Factor, Loom Efficiency, Yarn Consumption) conforming to ASTM & ISO standards.",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/imranCS50P/textilecalc.git"
+  },
+  "homepage": "https://textilecalc.online/",
+  "keywords": [
+    "textile",
+    "weaving",
+    "gsm-calculator",
+    "yarn-count",
+    "cover-factor",
+    "peirce-formula",
+    "loom-efficiency",
+    "astm-d3776",
+    "iso-3801",
+    "textile-engineering"
+  ],
+  "author": "Imran Rehman (https://textilecalc.online/)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://textilecalc.online/contact/"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "@textilecalc/engine",
-  "version": "1.0.0",
-  "description": "Verified industrial textile engineering and weaving calculation algorithms (GSM, Peirce Cover Factor, Loom Efficiency, Yarn Consumption) conforming to ASTM & ISO standards.",
+  "version": "1.1.0",
+  "description": "Verified industrial textile engineering and weaving calculation algorithms (GSM, Fabric Kg-to-Meter Yield, Garment Consumption, Terry GSM, Peirce Cover Factor, Loom Efficiency) conforming to ASTM & ISO standards.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -23,7 +23,11 @@
     "loom-efficiency",
     "astm-d3776",
     "iso-3801",
-    "textile-engineering"
+    "textile-engineering",
+    "fabric-yield",
+    "kg-to-meter",
+    "garment-consumption",
+    "terry-towel"
   ],
   "author": "Imran Rehman (https://textilecalc.online/)",
   "license": "MIT",

@@ -102,7 +102,32 @@ $$\text{Warp Weight (kg)} = \frac{\text{Total Ends} \times \text{Fabric Length (
 Converts seamlessly across direct and indirect yarn numbering systems under **ASTM D1907** and **ISO 2060**:
 * **Live Calculator:** [Yarn Count Converter](https://textilecalc.online/tools/yarn-count-converter/)
 * **Comprehensive Guide:** [Direct vs Indirect Yarn Count Systems](https://textilecalc.online/guides/yarn-count-systems-direct-vs-indirect/)
-* Inter-converts: **English Cotton ($N_e$)**, **Metric ($N_m$)**, **Tex**, **Decitex (dtex)**, and **Denier**.
+* Inter-converts: **English Cotton ($N_e$)**, **Metric ($N_m$)**, **Tex**, **Decitex (dtex)**, **Worsted ($N_{eK}$)**, and **Denier** (with multi-ply resultant scaling).
+
+---
+
+### 6. Fabric Kg-to-Meter Yield & Garment Consumption (Apparel & Knit)
+Converts fabric lot mass (`kg` / `lbs`) into linear yardage (`meters` / `yards`) across open-width and tubular (`×2`) fabrics, plus apparel garment booking in `kg/dozen` and `meters/piece` from pattern specs or CAD markers:
+* **Fabric Yield Calculator:** [Fabric Kg to Meter Converter](https://textilecalc.online/tools/fabric-kg-to-meter-converter/)
+* **Garment Booking Calculator:** [Garment Fabric Consumption per Dozen](https://textilecalc.online/tools/garment-fabric-consumption-calculator/)
+
+$$\text{Fabric Yield (m/kg)} = \frac{1000}{\text{GSM} \times \text{Effective Width (m)}}, \quad \text{Gross Garment (kg/doz)} = \frac{\text{Net g/pc}}{\eta_{\text{marker}}} \times (1 + w) \times \frac{12}{1000}$$
+
+```typescript
+import { calculateFabricYield, calculateGarmentConsumption } from '@textilecalc/engine';
+
+const yieldOut = calculateFabricYield(100, 125, 150, 'open');
+console.log(yieldOut.totalMeters, yieldOut.yieldMetersPerKg); // 533.33 m, 5.33 m/kg
+
+const tshirt = calculateGarmentConsumption({
+  bodyLengthCm: 72,
+  halfChestCm: 54,
+  sleeveLengthCm: 22,
+  armholeWidthCm: 22,
+  gsm: 180,
+});
+console.log(tshirt.kgPerDozen); // 2.85 kg/doz
+```
 
 ---
 
@@ -122,10 +147,15 @@ Converts seamlessly across direct and indirect yarn numbering systems under **AS
 | Yarn Count Converter | Spinning Systems | ASTM D1907 / ISO 2060 | [Launch Tool](https://textilecalc.online/tools/yarn-count-converter/) |
 | Textile Unit Converter | Engineering Units | SI / Imperial Metrics | [Launch Tool](https://textilecalc.online/tools/unit-converter/) |
 | Textile Percentage Calculator | Lab Inspection | ASTM D5430 (4-Point) | [Launch Tool](https://textilecalc.online/tools/percentage-calculator/) |
+| Fabric Kg to Meter Converter | Yield &amp; Units | ASTM D3776 / Tubular ×2 | [Launch Tool](https://textilecalc.online/tools/fabric-kg-to-meter-converter/) |
+| Garment Consumption (kg/doz) | Apparel CAD | Body+Sleeve / CAD Marker | [Launch Tool](https://textilecalc.online/tools/garment-fabric-consumption-calculator/) |
+| Terry Towel GSM Calculator | Terry Engineering | 3-Stream Terry GSM | [Launch Tool](https://textilecalc.online/tools/terry-towel-gsm-weight-calculator/) |
+| Terry Yarn &amp; FOB Costing | Terry Weaving | 2-Beam Multi-Panel FOB | [Launch Tool](https://textilecalc.online/tools/terry-yarn-consumption-costing/) |
 | Direct vs Indirect Counts Guide | Academy | ISO 2060 Numbering | [Read Guide](https://textilecalc.online/guides/yarn-count-systems-direct-vs-indirect/) |
 | GSM Measurement Guide | Academy | ASTM D3776 Standard | [Read Guide](https://textilecalc.online/guides/fabric-gsm-explained-measurement-and-formula/) |
 | Peirce Cover Factor Guide | Academy | Classic 1937 Geometry | [Read Guide](https://textilecalc.online/guides/peirce-cover-factor-fabric-tightness/) |
 | Warp & Weft Crimp Guide | Academy | ASTM D3883 Crimp | [Read Guide](https://textilecalc.online/guides/warp-and-weft-crimp-percentage/) |
+| Terry Towel GSM &amp; Pile Guide | Academy | 3-Pick Loop / 2-Beam | [Read Guide](https://textilecalc.online/guides/terry-towel-gsm-pile-ratio-and-consumption/) |
 
 ---
 

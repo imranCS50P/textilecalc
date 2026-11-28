@@ -126,3 +126,74 @@ export function calculateLoomEfficiency(rpm: number, shiftHours: number, actualP
     lostMinutes: Number(lostMinutes.toFixed(1)),
   };
 }
+
+export interface FabricYieldResult {
+  linearGramsPerMeter: number;
+  yieldMetersPerKg: number;
+  totalMeters: number;
+}
+
+/**
+ * Convert fabric roll weight (kg) into linear meters from GSM and width (cm).
+ * Supports open-width woven/knit and tubular (x2) laid-flat knit fabrics.
+ * Interactive Tool: https://textilecalc.online/tools/fabric-kg-to-meter-converter/
+ */
+export function calculateFabricYield(
+  weightKg: number,
+  gsm: number,
+  widthCm: number,
+  fabricForm: 'open' | 'tubular' = 'open',
+): FabricYieldResult {
+  if (weightKg <= 0 || gsm <= 0 || widthCm <= 0) {
+    throw new Error('Weight, GSM, and width must be positive numbers.');
+  }
+  const effWidthCm = fabricForm === 'tubular' ? widthCm * 2 : widthCm;
+  const linearGramsPerMeter = gsm * (effWidthCm / 100);
+  const yieldMetersPerKg = 1000 / linearGramsPerMeter;
+  const totalMeters = weightKg * yieldMetersPerKg;
+  return {
+    linearGramsPerMeter: Number(linearGramsPerMeter.toFixed(2)),
+    yieldMetersPerKg: Number(yieldMetersPerKg.toFixed(2)),
+    totalMeters: Number(totalMeters.toFixed(2)),
+  };
+}
+
+export interface GarmentConsumptionResult {
+  netGramsPerPiece: number;
+  grossGramsPerPiece: number;
+  kgPerDozen: number;
+}
+
+/**
+ * Calculate garment fabric consumption (kg/dozen) from top body + sleeve dimensions.
+ * Interactive Tool: https://textilecalc.online/tools/garment-fabric-consumption-calculator/
+ */
+export function calculateGarmentConsumption(params: {
+  bodyLengthCm: number;
+  halfChestCm: number;
+  sleeveLengthCm?: number;
+  armholeWidthCm?: number;
+  seamAllowanceCm?: number;
+  markerEfficiencyPercent?: number;
+  cuttingWastePercent?: number;
+  gsm: number;
+}): GarmentConsumptionResult {
+  const { bodyLengthCm, halfChestCm, gsm } = params;
+  if (bodyLengthCm <= 0 || halfChestCm <= 0 || gsm <= 0) {
+    throw new Error('Body length, half chest, and GSM must be positive numbers.');
+  }
+  const seam = params.seamAllowanceCm ?? 3;
+  const sleeveLen = params.sleeveLengthCm ?? 0;
+  const armhole = params.armholeWidthCm ?? 0;
+  const markerEff = (params.markerEfficiencyPercent ?? 85) / 100;
+  const waste = 1 + (params.cuttingWastePercent ?? 3) / 100;
+  const bodyArea = (bodyLengthCm + seam) * (halfChestCm + seam) * 2;
+  const sleeveArea = sleeveLen > 0 && armhole > 0 ? (sleeveLen + seam) * (armhole * 2 + seam) * 2 : 0;
+  const netGramsPerPiece = ((bodyArea + sleeveArea) / 10000) * gsm;
+  const grossGramsPerPiece = (netGramsPerPiece / markerEff) * waste;
+  return {
+    netGramsPerPiece: Number(netGramsPerPiece.toFixed(2)),
+    grossGramsPerPiece: Number(grossGramsPerPiece.toFixed(2)),
+    kgPerDozen: Number(((grossGramsPerPiece * 12) / 1000).toFixed(2)),
+  };
+}
